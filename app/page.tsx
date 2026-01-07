@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import StatsCounter from "@/components/StatsCounter";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
@@ -12,6 +13,7 @@ export default function Home() {
         <main className="min-h-screen">
             <Hero />
             <About />
+            <StatsCounter />
             <Skills />
             <Projects />
             <Experience />

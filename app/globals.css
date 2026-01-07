@@ -237,3 +237,89 @@ body {
 .data-stream {
   animation: data-stream 15s linear infinite;
 }
+
+/* Theme Variables */
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #101820;
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --accent-primary: #d1d5db;
+  --accent-secondary: #9ca3af;
+}
+
+[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f4f6;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --accent-primary: #6b7280;
+  --accent-secondary: #9ca3af;
+}
+
+[data-theme='light'] body {
+  background: #ffffff;
+  color: #1f2937;
+}
+
+[data-theme='light'] .glass {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='light'] .text-gradient {
+  background: linear-gradient(to right, #1f2937, #4b5563, #6b7280);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='cyberpunk'] {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #1a1f3a;
+  --text-primary: #00ff9f;
+  --text-secondary: #00d4ff;
+  --accent-primary: #ff006e;
+  --accent-secondary: #8338ec;
+}
+
+[data-theme='cyberpunk'] body {
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  color: #00ff9f;
+}
+
+[data-theme='cyberpunk'] .glass {
+  background: rgba(0, 255, 159, 0.05);
+  border: 1px solid rgba(0, 255, 159, 0.2);
+  box-shadow: 0 0 20px rgba(255, 0, 110, 0.1);
+}
+
+[data-theme='cyberpunk'] .text-gradient {
+  background: linear-gradient(to right, #00ff9f, #00d4ff, #ff006e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='cyberpunk'] .text-maroon-700 {
+  color: #ff006e !important;
+}
+
+[data-theme='cyberpunk'] .bg-maroon-900 {
+  background: linear-gradient(135deg, #ff006e, #8338ec) !important;
+}
+
+[data-theme='cyberpunk'] h1,
+[data-theme='cyberpunk'] h2,
+[data-theme='cyberpunk'] h3 {
+  text-shadow: 0 0 10px rgba(0, 255, 159, 0.5);
+}
+
+/* Hide default cursor for custom cursor */
+.custom-cursor-active {
+  cursor: none;
+}
+
+.custom-cursor-active * {
+  cursor: none;
+}

@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ParticlesBackground from "@/components/ParticlesBackground";
+import LoadingScreen from "@/components/LoadingScreen";
+import ScrollProgress from "@/components/ScrollProgress";
+import CustomCursor from "@/components/CustomCursor";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -44,7 +48,11 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="scroll-smooth">
-            <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans relative`}>
+            <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans relative custom-cursor-active`}>
+                <LoadingScreen />
+                <ScrollProgress />
+                <CustomCursor />
+                <ThemeSwitcher />
                 <ParticlesBackground />
                 <div className="relative z-10">
                     {children}

@@ -1,8 +1,14 @@
-'use client';
-
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github } from 'lucide-react';
+import dynamic from 'next/dynamic';
+
+const ModelViewer = dynamic(() => import('./ModelViewer'), {
+    ssr: false,
+    loading: () => <div className="w-full h-full bg-black/20 animate-pulse flex items-center justify-center">
+        <span className="text-maroon-900/50 font-mono text-xs">Loading 3D...</span>
+    </div>
+});
 
 interface ProjectCardProps {
     title: string;
@@ -11,6 +17,7 @@ interface ProjectCardProps {
     liveUrl?: string;
     githubUrl?: string;
     image?: string;
+    modelUrl?: string;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -20,6 +27,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     liveUrl,
     githubUrl,
     image,
+    modelUrl,
 }) => {
     return (
         <motion.div
@@ -30,9 +38,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
         >
-            {/* Project Image/Placeholder */}
-            <div className="relative h-56 bg-gradient-to-br from-maroon-950 to-black overflow-hidden">
-                {image ? (
+            {/* Project Image/3D Model/Placeholder */}
+            <div className="relative h-64 bg-gradient-to-br from-maroon-950 to-black overflow-hidden">
+                {modelUrl ? (
+                    <div className="w-full h-full relative">
+                        {image && (
+                            <img
+                                src={image}
+                                alt=""
+                                className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm"
+                            />
+                        )}
+                        <ModelViewer modelUrl={modelUrl} />
+                    </div>
+                ) : image ? (
                     <img src={image} alt={title} className="w-full h-full object-cover" />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center">
